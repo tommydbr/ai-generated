@@ -1,62 +1,80 @@
 # ai-generated
 
-All AI generated code — **AiWorks** is a .NET 9 console sample that uses [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/) and opens in **Visual Studio 2022**.
+All AI generated code — **AiWorks** is a .NET 9 console sample using [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/) with OpenAI.
+
+## One development environment (Cursor + VS Code + Visual Studio)
+
+This repo uses a **shared workspace** so you can pick one editor without reconfiguring the project:
+
+| Editor | Open this file | AI assistance |
+|--------|----------------|---------------|
+| **[Cursor](https://cursor.com/)** | `AiWorks.code-workspace` | Built-in Agent, Tab, Composer (`.cursor/rules/`) |
+| **[VS Code](https://code.visualstudio.com/)** | `AiWorks.code-workspace` | GitHub Copilot extension (recommended) |
+| **[Visual Studio 2022](https://visualstudio.microsoft.com/vs/)** | `AiWorks.sln` | GitHub Copilot in VS |
+
+Cursor is a fork of VS Code — both read the same `.vscode/` settings, launch configs, and tasks. You do **not** install Cursor inside VS Code; instead, open the same workspace in either app.
+
+### Quick setup
+
+```bash
+chmod +x scripts/setup-unified-ide.sh
+./scripts/setup-unified-ide.sh
+```
+
+Or manually:
+
+```bash
+dotnet restore AiWorks.sln
+cursor AiWorks.code-workspace    # or: code AiWorks.code-workspace
+```
+
+Press **F5** to build and debug AiWorks.
+
+### Sync Cursor with your VS Code setup (one time)
+
+1. In **Cursor**: `Cursor Settings` → **General** → **Account** → **Import from VS Code**
+2. This copies extensions, themes, keybindings, and user settings from VS Code into Cursor.
+
+See [docs/UNIFIED_IDE.md](docs/UNIFIED_IDE.md) for full details.
+
+### Dev Container (optional)
+
+Open `AiWorks.code-workspace` in VS Code or Cursor and choose **Reopen in Container** for a reproducible .NET 9 environment.
 
 ## Prerequisites
 
 | Tool | Version |
 |------|---------|
-| [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) | 17.12+ with **.NET desktop development** workload |
 | [.NET SDK](https://dotnet.microsoft.com/download) | 9.0+ |
-
-On Linux/macOS you can use `dotnet` CLI only (Visual Studio IDE is Windows-only).
-
-## Open in Visual Studio
-
-1. Clone this repository.
-2. Double-click **`AiWorks.sln`** (or **File → Open → Project/Solution** in Visual Studio).
-3. Set **AiWorks** as the startup project (bold name in Solution Explorer).
-4. Press **F5** to build and run.
+| Cursor or VS Code | Latest |
+| Visual Studio 2022 (optional, Windows) | 17.12+ |
 
 ## Configure OpenAI (optional)
 
-Without an API key the app runs in **dry-run** mode and prints setup instructions.
+Without an API key the app runs in **dry-run** mode.
 
-**Option A — User Secrets (recommended in Visual Studio)**
-
-1. Right-click the **AiWorks** project → **Manage User Secrets**.
-2. Add:
-
-```json
-{
-  "OpenAI": {
-    "ApiKey": "sk-your-key-here",
-    "Model": "gpt-4o-mini"
-  }
-}
-```
-
-**Option B — Environment variable**
+**User Secrets** (Visual Studio, VS Code, or CLI):
 
 ```bash
-set OPENAI_API_KEY=sk-your-key-here
+dotnet user-secrets set "OpenAI:ApiKey" "sk-your-key" --project src/AiWorks
+dotnet user-secrets set "OpenAI:Model" "gpt-4o-mini" --project src/AiWorks
 ```
 
-## Command line (all platforms)
+Or set `OPENAI_API_KEY` in your environment / launch profile.
+
+## Command line
 
 ```bash
-dotnet restore AiWorks.sln
-dotnet build AiWorks.sln
 dotnet run --project src/AiWorks -- "Explain what AiWorks does in one sentence."
 ```
-
-## GitHub Copilot in Visual Studio
-
-For AI-assisted editing inside the IDE, enable [GitHub Copilot](https://learn.microsoft.com/visualstudio/ide/ai-assisted-development-visual-studio) in Visual Studio 2022 (17.8+). Copilot complements this sample app — it helps you write code; AiWorks demonstrates calling an LLM from your own .NET app.
 
 ## Solution layout
 
 ```
-AiWorks.sln
-src/AiWorks/          # Console app (Microsoft.Extensions.AI + OpenAI)
+AiWorks.code-workspace   # Open in Cursor or VS Code
+AiWorks.sln              # Open in Visual Studio
+src/AiWorks/             # Console app
+.vscode/                 # Shared debug/tasks/settings
+.cursor/rules/           # Cursor AI project rules
+.devcontainer/           # Optional containerized dev environment
 ```

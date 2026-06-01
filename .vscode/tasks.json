@@ -11,7 +11,27 @@
         "/property:GenerateFullPaths=true",
         "/consoleloggerparameters:NoSummary"
       ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "restore",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["restore", "${workspaceFolder}/AiWorks.sln"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run (dry-run)",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "--project", "${workspaceFolder}/src/AiWorks"],
+      "group": "test",
+      "problemMatcher": "$msCompile",
+      "dependsOn": ["build"]
     }
   ]
 }

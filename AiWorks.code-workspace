@@ -1,0 +1,84 @@
+{
+  "folders": [
+    {
+      "name": "AiWorks",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "AiWorks.sln",
+    "files.exclude": {
+      "**/bin": true,
+      "**/obj": true
+    },
+    "search.exclude": {
+      "**/bin": true,
+      "**/obj": true,
+      "**/node_modules": true
+    },
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "omnisharp.enableRoslynAnalyzers": true,
+    "omnisharp.enableEditorConfigSupport": true,
+    "csharp.format.enable": true,
+    "terminal.integrated.defaultProfile.linux": "bash"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.csharp",
+      "ms-dotnettools.csdevkit",
+      "ms-dotnettools.vscode-dotnet-runtime",
+      "GitHub.copilot",
+      "GitHub.copilot-chat",
+      "EditorConfig.EditorConfig"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "AiWorks (console)",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "build",
+        "program": "${workspaceFolder}/src/AiWorks/bin/Debug/net9.0/AiWorks.dll",
+        "args": [],
+        "cwd": "${workspaceFolder}/src/AiWorks",
+        "console": "integratedTerminal",
+        "stopAtEntry": false,
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development"
+        }
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "build",
+        "command": "dotnet",
+        "type": "process",
+        "args": [
+          "build",
+          "${workspaceFolder}/AiWorks.sln",
+          "/property:GenerateFullPaths=true",
+          "/consoleloggerparameters:NoSummary"
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": "$msCompile"
+      },
+      {
+        "label": "restore",
+        "command": "dotnet",
+        "type": "process",
+        "args": ["restore", "${workspaceFolder}/AiWorks.sln"],
+        "problemMatcher": "$msCompile"
+      }
+    ]
+  }
+}

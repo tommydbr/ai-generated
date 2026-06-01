@@ -1,0 +1,39 @@
+---
+description: AiWorks .NET project conventions for Cursor agents
+globs:
+  - "**/*.cs"
+  - "**/*.csproj"
+  - "**/*.sln"
+alwaysApply: true
+---
+
+# AiWorks project rules
+
+## Stack
+
+- .NET 9 console app at `src/AiWorks/`
+- Solution file: `AiWorks.sln`
+- AI library: `Microsoft.Extensions.AI` with OpenAI (`OpenAI.Chat.ChatClient`)
+- Configuration: `appsettings.json`, environment variables, User Secrets (`aiworks-visual-studio-sample`)
+
+## Commands
+
+- Restore: `dotnet restore AiWorks.sln`
+- Build: `dotnet build AiWorks.sln`
+- Run: `dotnet run --project src/AiWorks`
+
+## IDE layout
+
+- **Unified workspace**: open `AiWorks.code-workspace` in Cursor or VS Code (same settings, launch, tasks).
+- **Visual Studio (Windows)**: open `AiWorks.sln` directly.
+- Do not duplicate launch/task config — keep `.vscode/` and `AiWorks.code-workspace` in sync.
+
+## Code style
+
+- Follow `.editorconfig` (4-space C#, nullable enabled).
+- Prefer `Microsoft.Extensions.AI` abstractions over raw HTTP to OpenAI.
+- Never commit API keys; use User Secrets or `OPENAI_API_KEY`.
+
+## Scope
+
+- Keep changes focused on `src/AiWorks/` unless updating shared IDE config or docs.

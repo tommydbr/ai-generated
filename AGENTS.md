@@ -4,7 +4,11 @@ Guidance for AI agents working in this repository.
 
 ## Product
 
-**AiWorks** — a .NET 9 console app using `Microsoft.Extensions.AI` with OpenAI. Opens in **Visual Studio 2022** via `AiWorks.sln`.
+**AiWorks** — a .NET 9 console app using `Microsoft.Extensions.AI` with OpenAI.
+
+## Unified IDE
+
+Open **`AiWorks.code-workspace`** in Cursor or VS Code (shared `.vscode/` config). Open **`AiWorks.sln`** in Visual Studio on Windows. See `docs/UNIFIED_IDE.md`.
 
 ## Cursor Cloud specific instructions
 
@@ -16,14 +20,14 @@ Guidance for AI agents working in this repository.
   export PATH="$HOME/.dotnet:$PATH"
   ```
 
-  Install SDK if missing: https://dot.net/v1/dotnet-install.sh
+- Unified IDE setup script: `./scripts/setup-unified-ide.sh`
 
 ### Services
 
 | Service | Required | Notes |
 |---------|----------|-------|
-| AiWorks console | Yes | No background server; single `dotnet run` process |
-| OpenAI API | Optional | Without `OPENAI_API_KEY` / User Secrets, app dry-runs |
+| AiWorks console | Yes | Single `dotnet run` process |
+| OpenAI API | Optional | Dry-run without key |
 
 ### Lint / test / run
 
@@ -31,14 +35,16 @@ Guidance for AI agents working in this repository.
 |------|---------|
 | Restore | `dotnet restore AiWorks.sln` |
 | Build | `dotnet build AiWorks.sln` |
-| Run (dry-run) | `dotnet run --project src/AiWorks` |
-| Run (with prompt) | `dotnet run --project src/AiWorks -- "Your prompt"` |
+| Run | `dotnet run --project src/AiWorks` |
+| IDE setup | `./scripts/setup-unified-ide.sh` |
 
-There is no separate linter or test project yet. Use `dotnet build` as the primary quality gate.
+Use `dotnet build` as the primary quality gate (no separate test project yet).
 
-### Visual Studio (Windows)
+### Cursor vs VS Code on Cloud VMs
 
-Agents on Linux cannot launch Visual Studio. Document VS steps in README for users on Windows. User Secrets ID: `aiworks-visual-studio-sample`.
+- Cursor cannot be installed *inside* VS Code; both are separate apps sharing this repo's workspace file.
+- On Linux VMs, launch VS Code with: `code AiWorks.code-workspace`
+- Cursor project rules live in `.cursor/rules/aiworks.mdc`
 
 ### Git workflow
 
@@ -47,4 +53,7 @@ Agents on Linux cannot launch Visual Studio. Document VS steps in README for use
 
 ### Update script
 
-Run `dotnet restore AiWorks.sln` on VM startup to refresh NuGet packages.
+```bash
+export PATH="$HOME/.dotnet:$PATH"
+dotnet restore AiWorks.sln
+```

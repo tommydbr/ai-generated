@@ -10,7 +10,23 @@
       "args": [],
       "cwd": "${workspaceFolder}/src/AiWorks",
       "console": "integratedTerminal",
-      "stopAtEntry": false
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "AiWorks (with prompt)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AiWorks/bin/Debug/net9.0/AiWorks.dll",
+      "args": ["Explain what AiWorks does in one sentence."],
+      "cwd": "${workspaceFolder}/src/AiWorks",
+      "console": "integratedTerminal",
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
     }
   ]
 }
