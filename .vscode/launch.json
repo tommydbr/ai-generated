@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AiWorks (console)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AiWorks/bin/Debug/net9.0/AiWorks.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/AiWorks",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}
