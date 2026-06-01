@@ -1,0 +1,11 @@
+# Build output
+**/bin/
+**/obj/
+
+# IDE caches
+.vs/
+*.user
+*.suo
+
+# Secrets
+**/secrets.json

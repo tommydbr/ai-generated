@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csharp",
+    "ms-dotnettools.csdevkit",
+    "ms-dotnettools.vscode-dotnet-runtime",
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "EditorConfig.EditorConfig"
+  ],
+  "unwantedRecommendations": []
+}

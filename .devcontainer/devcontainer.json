@@ -1,0 +1,20 @@
+{
+  "name": "AiWorks (.NET 9)",
+  "dockerFile": "Dockerfile",
+  "workspaceFolder": "/workspaces/ai-generated",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "EditorConfig.EditorConfig"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "AiWorks.sln"
+      }
+    }
+  },
+  "postCreateCommand": "dotnet restore AiWorks.sln",
+  "remoteUser": "vscode"
+}
