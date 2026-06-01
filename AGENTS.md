@@ -2,38 +2,49 @@
 
 Guidance for AI agents working in this repository.
 
-## Repository status
+## Product
 
-This is a **stub repository**: the only tracked project file is `README.md`. There is no application source, package manifest, test suite, linter config, or service definitions yet.
+**AiWorks** — a .NET 9 console app using `Microsoft.Extensions.AI` with OpenAI. Opens in **Visual Studio 2022** via `AiWorks.sln`.
 
 ## Cursor Cloud specific instructions
 
-### What is in scope today
+### Toolchain
 
-- Clone/pull and work on files under `/workspace`.
-- Use standard VM tooling when code is added later: Node.js (v22 via nvm), `pnpm`/`npm`/`yarn`, Python 3.12, and `git`.
+- .NET SDK 9.0+ (`global.json` pins 9.0.x). Cloud VMs may need:
+
+  ```bash
+  export PATH="$HOME/.dotnet:$PATH"
+  ```
+
+  Install SDK if missing: https://dot.net/v1/dotnet-install.sh
 
 ### Services
 
 | Service | Required | Notes |
 |---------|----------|-------|
-| *(none)* | — | No dev servers, databases, or containers are defined in this repo. |
+| AiWorks console | Yes | No background server; single `dotnet run` process |
+| OpenAI API | Optional | Without `OPENAI_API_KEY` / User Secrets, app dry-runs |
 
 ### Lint / test / run
 
-There are **no** `package.json`, `Makefile`, `pyproject.toml`, or similar entry points. Do not invent commands until the project adds them.
+| Task | Command |
+|------|---------|
+| Restore | `dotnet restore AiWorks.sln` |
+| Build | `dotnet build AiWorks.sln` |
+| Run (dry-run) | `dotnet run --project src/AiWorks` |
+| Run (with prompt) | `dotnet run --project src/AiWorks -- "Your prompt"` |
 
-When application code lands, update this section with:
+There is no separate linter or test project yet. Use `dotnet build` as the primary quality gate.
 
-- The package manager and install command (match the lockfile in repo).
-- Lint and test commands from CI or `package.json` scripts.
-- How to start each service in **development** mode (not production builds).
+### Visual Studio (Windows)
+
+Agents on Linux cannot launch Visual Studio. Document VS steps in README for users on Windows. User Secrets ID: `aiworks-visual-studio-sample`.
 
 ### Git workflow
 
-- Default branch: `main`.
-- Feature branches for agents: `cursor/<descriptive-name>-03f3`.
+- Default branch: `main`
+- Agent feature branches: `cursor/<descriptive-name>-03f3`
 
-### Update script behavior
+### Update script
 
-The VM startup update script is intentionally a no-op (`true`) because there are no dependency manifests to refresh. Once dependencies exist, change the update script to the minimal install command only (e.g. `pnpm install`), not dev-server startup.
+Run `dotnet restore AiWorks.sln` on VM startup to refresh NuGet packages.
